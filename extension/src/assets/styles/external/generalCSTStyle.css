@@ -937,3 +937,396 @@ progress {
     visibility: visible;
     opacity: 1;
 }
+/* tools for the new market design */
+html.cstHideSteamListings [data-cst-steam-listings] {
+    display: none !important;
+}
+
+.cstPanel, .cstDialog, .cstCard {
+    --cst-good: #a4d007;
+    --cst-bad: #ff7b6b;
+    --cst-warning: #e8b84a;
+    --cst-muted: #9aa4b1;
+    --cst-surface: rgba(255, 255, 255, 0.05);
+    --cst-line: rgba(255, 255, 255, 0.12);
+    color: #dfe3e6;
+    font-size: 14px;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+.cstPanel *, .cstDialog *, .cstCard * {
+    box-sizing: border-box;
+}
+
+.cstPanel [hidden], .cstDialog [hidden] {
+    display: none !important;
+}
+
+.cstPanel {
+    width: 100%;
+    margin: 16px 0;
+}
+
+.cstPanel h2, .cstPanel h3, .cstPanel h4, .cstPanel p, .cstDialog p, .cstDialog h2 {
+    margin: 0;
+}
+
+.cstPanel h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.cstPanel h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.cstPanel h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.cstCollapsed .cstTools {
+    display: none;
+}
+
+.cstBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 8px;
+}
+
+.cstTotals, .cstSelectionBar > .cstOption {
+    flex-grow: 1;
+}
+
+.cstTotals {
+    font-size: 15px;
+}
+
+.cstBarActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cstGood { color: var(--cst-good); }
+.cstBad { color: var(--cst-bad); }
+.cstWarning { color: var(--cst-warning); }
+.cstMuted { color: var(--cst-muted); }
+
+.cstButton {
+    font: inherit;
+    color: #ffffff;
+    background: #3d4450;
+    border: 0;
+    border-radius: 2px;
+    padding: 5px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cstButton:hover:not(:disabled) { background: #4f5868; }
+.cstButton:disabled { opacity: 0.45; cursor: default; }
+.cstButton-primary { background: #4c6b22; }
+.cstButton-primary:hover:not(:disabled) { background: #5d832a; }
+.cstButton-danger { background: #a3372a; }
+.cstButton-danger:hover:not(:disabled) { background: #bf4434; }
+
+.cstButton-link, .cstButton-link:hover:not(:disabled) {
+    background: none;
+    color: #99ccff;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.cstRow .cstButton-link {
+    margin-left: 8px;
+}
+
+.cstPanel :focus-visible, .cstDialog :focus-visible {
+    outline: 2px solid #99ccff;
+    outline-offset: 2px;
+}
+
+.cstInput {
+    font: inherit;
+    color: #ffffff;
+    background: #1b2028;
+    border: 1px solid var(--cst-line);
+    border-radius: 2px;
+    padding: 4px 8px;
+    height: 32px;
+    color-scheme: dark;
+}
+
+.cstPriceInput, .cstOptions .cstInput { width: 90px; }
+.cstQuantityInput { width: 70px; }
+
+.cstOption {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cstMessage:not(:empty) {
+    padding: 8px 0;
+}
+
+.cstRows {
+    display: grid;
+    gap: 6px;
+}
+
+.cstRow {
+    display: grid;
+    grid-template-columns: 20px 44px minmax(150px, 1fr) minmax(80px, max-content) minmax(96px, max-content) repeat(3, minmax(76px, max-content)) max-content;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 6px 12px;
+    background: var(--cst-surface);
+    border: 1px solid var(--cst-line);
+}
+
+.cstChild {
+    margin-left: 24px;
+}
+
+.cstIcon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.cstNameCell {
+    min-width: 0;
+}
+
+.cstName {
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.cstName:hover { text-decoration: underline; }
+.cstCount { font-weight: 600; color: #ffffff; }
+
+.cstCell {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.cstCell .cstMuted, .cstNameCell .cstMuted { font-size: 12px; }
+
+.cstRowActions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cstRowActions .cstButton { padding: 2px 10px; font-size: 12px; }
+
+@media (max-width: 900px) {
+    .cstRow {
+        grid-template-columns: 20px 44px repeat(5, minmax(0, 1fr));
+    }
+
+    .cstNameCell { grid-column: 3 / span 3; }
+    .cstRowActions { grid-column: 6 / -1; grid-row: 1; flex-direction: row; justify-content: flex-end; }
+    .cstCell { white-space: normal; }
+    .cstNameCell + .cstCell { grid-column-start: 3; }
+}
+
+@media (max-width: 560px) {
+    .cstRow { grid-template-columns: 20px 44px repeat(3, minmax(0, 1fr)); }
+    .cstNameCell { grid-column: 3 / -1; }
+    .cstRowActions { grid-column: 3 / -1; grid-row: auto; justify-content: flex-start; }
+    .cstCell:nth-child(7) { grid-column-start: 3; }
+}
+
+.cstSections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.cstSection, .cstBook {
+    background: var(--cst-surface);
+    border: 1px solid var(--cst-line);
+    padding: 12px;
+}
+
+.cstSection p + p, .cstSection table + p, .cstSection .cstBar { margin-top: 8px; }
+.cstSection .cstBar { margin-bottom: 0; }
+.cstBook, .cstPanel > .cstSection, .cstPanel > .cstBar { margin-top: 12px; }
+.cstBook summary { cursor: pointer; font-weight: 600; }
+
+.cstBookSides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.cstScroll {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.cstTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cstTable th {
+    font-weight: 400;
+    color: var(--cst-muted);
+    text-align: left;
+}
+
+.cstTable th, .cstTable td {
+    padding: 3px 10px 3px 0;
+    vertical-align: top;
+}
+
+.cstTable tbody tr { border-top: 1px solid var(--cst-line); }
+.cstOwn { background: rgba(164, 208, 7, 0.14); }
+.cstSkipped { opacity: 0.6; }
+
+.cstMarkets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.cstMarketPrice {
+    display: flex;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--cst-surface);
+    border: 1px solid var(--cst-line);
+    color: inherit;
+    text-decoration: none;
+}
+
+a.cstMarketPrice:hover { border-color: #99ccff; }
+
+.cstCard {
+    font-size: 12px;
+    padding: 4px 0;
+    min-width: 0;
+}
+
+[data-cst-card] > :only-child > .cstCard { flex: 0 0 240px; padding: 4px 12px; }
+
+.cstCard ul {
+    list-style: none;
+    margin: 2px 0;
+    padding: 0;
+}
+
+.cstCard li {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+}
+
+.cstStickerName {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cstCard li .cstMuted { white-space: nowrap; }
+
+.cstPhase {
+    color: #ffffff;
+    padding: 1px 6px;
+    border-radius: 2px;
+}
+
+.cstOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.cstDialog {
+    display: flex;
+    flex-direction: column;
+    width: 620px;
+    max-width: 100%;
+    max-height: 90vh;
+    background: #23272f;
+    border: 1px solid var(--cst-line);
+    border-radius: 3px;
+}
+
+.cstDialog:focus { outline: none; }
+
+.cstDialogTitle {
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+    padding: 16px 20px 8px;
+}
+
+.cstDialogBody {
+    padding: 8px 20px;
+    overflow-y: auto;
+}
+
+.cstDialogBody > * + * { margin-top: 12px; }
+.cstDialog a { color: #99ccff; }
+
+.cstDialogFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px 16px;
+}
+
+.cstOptions {
+    display: grid;
+    gap: 8px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.cstOptions legend { margin-bottom: 8px; padding: 0; }
+
+.cstResults {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+
+.cstResults li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border-top: 1px solid var(--cst-line);
+}
+
+.cstResultName { min-width: 0; overflow-wrap: anywhere; }

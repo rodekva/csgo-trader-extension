@@ -301,9 +301,16 @@ const storageKeys = {
   tradeOfferFloatAction: true,
   resizeAndRepositionProtectedIcon: true,
   showAcceptOfferButtonInTradeOffers: true,
+  marketListingsManager: true,
+  marketNextSellerLookup: true,
+  marketItemInsights: true,
+  marketListingStickerValues: true,
+  marketOtherPrices: true,
+  marketQuickBuyOrders: true,
+  otherMarketPrices: null,
 };
 
-const nonSettingStorageKeys = ['bookmarks', 'customItemPrices', 'prices', 'exchangeRates', 'clientID',
+const nonSettingStorageKeys = ['bookmarks', 'customItemPrices', 'prices', 'otherMarketPrices', 'exchangeRates', 'clientID',
   'tradeHistoryLastUpdate', 'activeOffers', 'showUpdatedRibbon', 'steamSessionID', 'groupInvites',
   'friendRequests', 'friendRequestLogs', 'friendRequestEvalRules', 'floatQueueActivity',
   'priceQueueActivity', 'userSteamWalletCurrency', 'tradeOffersEventLogs', 'numberOfNewItems', 'numberOfComments',

@@ -200,6 +200,19 @@
     },
     {
       "matches": [
+        "*://steamcommunity.com/market",
+        "*://steamcommunity.com/market/*"
+      ],
+      "run_at": "document_idle",
+      "js": [
+        "js/contentScripts/steam/marketTools.bundle.js"
+      ],
+      "css": [
+        "/css/generalCSTStyle.css"
+      ]
+    },
+    {
+      "matches": [
         "*://steamcommunity.com/market/search*"
       ],
       "run_at": "document_idle",

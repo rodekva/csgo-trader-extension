@@ -175,6 +175,42 @@ const market = () => {
         type="flipSwitchStorage"
         description="Show a Buff lookup link on market listings"
       />
+      <Row
+        name="Listing tools on the market"
+        id="marketListingsManager"
+        type="flipSwitchStorage"
+        description="Replaces your list of active listings with one that has sorting, filters, groups, totals, bulk removal and bulk price changes. You can switch back to Steam's list at any time"
+      />
+      <Row
+        name="Look up the next seller"
+        id="marketNextSellerLookup"
+        type="flipSwitchStorage"
+        description="Loads the order book of each item you have listed to show the cheapest price from someone else. One request per different item, about one each second"
+      />
+      <Row
+        name="Item tools on market pages"
+        id="marketItemInsights"
+        type="flipSwitchStorage"
+        description="Shows sales averages, realistic demand, the full order book and your place in the queue on item pages"
+      />
+      <Row
+        name="Sticker values and patterns on listings"
+        id="marketListingStickerValues"
+        type="flipSwitchStorage"
+        description="Shows sticker prices and wear, fade, marble fade, Doppler phase, blue gems and the price difference to the cheapest listing on the listings of skins"
+      />
+      <Row
+        name="Prices from other markets"
+        id="marketOtherPrices"
+        type="flipSwitchStorage"
+        description="Shows Buff, CSFloat and Youpin prices on the market pages of CS2 items. Downloads about 2 MB of prices at most every 6 hours"
+      />
+      <Row
+        name="Quick buy orders"
+        id="marketQuickBuyOrders"
+        type="flipSwitchStorage"
+        description="Adds a form for placing buy orders to the item tools. Nothing is ordered before you confirm the total"
+      />
     </Category>
   );
 };

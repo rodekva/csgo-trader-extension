@@ -9,6 +9,7 @@ import { getUserCSGOInventory, getUserCSGOInventoryAlternative, getOtherInventor
 import { updateExchangeRates } from 'utils/pricing';
 import { getTradeOffers } from 'utils/IEconService';
 import { updateTrades } from 'utils/tradeOffers';
+import { getOtherMarketPrices } from 'utils/marketTools/otherMarkets';
 
 // serializes custom price writes so concurrent tabs don't overwrite each other's changes
 let customPriceQueue = Promise.resolve();
@@ -67,6 +68,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       });
     });
     return true; // async return to signal that it will return later
+  }
+  if (request.otherMarketPrices !== undefined) {
+    getOtherMarketPrices(request.otherMarketPrices).then(sendResponse).catch((err) => {
+      console.log(err);
+      sendResponse(null);
+    });
+    return true;
   }
   if (request.customPrice !== undefined) {
     const {

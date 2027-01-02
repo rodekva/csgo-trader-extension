@@ -647,7 +647,7 @@ const getPattern = (name, paintSeed) => {
       }
     }
     if (name.includes('AK-47')) pattern = patterns.case_hardeneds.ak[paintSeed];
-    else if (name.includes('/Five-SeveN')) pattern = patterns.case_hardeneds.five_seven[paintSeed];
+    else if (name.includes('Five-SeveN')) pattern = patterns.case_hardeneds.five_seven[paintSeed];
 
     if (pattern !== null && pattern !== undefined) return { type: 'case_hardened', value: pattern };
     return null; // return {type: 'case_hardened', value: 'Not special or not found'};
